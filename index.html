@@ -1,0 +1,2018 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rent It Campus</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Razorpay SDK -->
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    
+    <style>
+        /* style.css - PREMIUM APPLE AESTHETIC (FIXED DARK MODE) */
+
+        :root {
+            /* 1. Color Palette (Static) */
+            --white: #ffffff;
+            --black: #1d1d1f;
+            --gray-light: #f5f5f7;
+            --gray-medium: #86868b;
+            --gray-dark: #424245;
+            
+            --blue: #0071e3;
+            --blue-hover: #0077ED;
+            --green: #34c759;
+            --red: #ff3b30;
+            --orange: #ff9500;
+
+            /* 2. Semantic Variables (Dynamic - These change based on theme) */
+            --bg-body: #fbfbfd;
+            --bg-card: #ffffff;
+            --bg-glass: rgba(255, 255, 255, 0.85);
+            --bg-input: #f5f5f7;
+            
+            --text-main: #1d1d1f;
+            --text-sub: #86868b;
+            
+            --border-color: rgba(0,0,0,0.05);
+            --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.04);
+            
+            /* Layout */
+            --radius-l: 18px;
+            --radius-m: 12px;
+            --font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        /* Dark Theme Overrides */
+        [data-theme="dark"] {
+            --bg-body: #000000;
+            --bg-card: #1c1c1e;
+            --bg-glass: rgba(28, 28, 30, 0.85);
+            --bg-input: #2c2c2e;
+            
+            --text-main: #f5f5f7;
+            --text-sub: #a1a1a6;
+            
+            --border-color: rgba(255,255,255,0.1);
+            --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        /* 3. Base Reset */
+        body {
+            font-family: var(--font-family);
+            margin: 0;
+            background-color: var(--bg-body); /* FIXED: Uses dynamic var */
+            color: var(--text-main);          /* FIXED: Uses dynamic var */
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 600;
+            margin: 0 0 0.5rem 0;
+            letter-spacing: -0.02em;
+            color: var(--text-main);
+        }
+
+        p { color: var(--text-sub); }
+
+        /* 4. Header */
+        header {
+            background: var(--bg-glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            position: sticky; top: 0; z-index: 100;
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 0;
+        }
+        .header-content { max-width: 1100px; margin: 0 auto; padding: 0 2rem; display: flex; justify-content: space-between; align-items: center; }
+        .brand-logo { font-size: 1.2rem; margin: 0; cursor: default; color: var(--text-main); }
+
+        /* Header Auth Buttons (Right Corner) */
+        .header-auth { display: flex; gap: 1rem; align-items: center; }
+        .btn-text { background: transparent; border: none; color: var(--text-sub); font-weight: 500; font-size: 0.9rem; cursor: pointer; transition: 0.2s; }
+        .btn-text:hover { color: var(--blue); }
+        .btn-small { padding: 8px 18px; font-size: 0.9rem; }
+
+        /* Nav Tabs */
+        .segmented-control { background: var(--bg-input); padding: 4px; border-radius: 980px; display: flex; gap: 4px; }
+        .segment-btn {
+            background: transparent; border: none; padding: 6px 16px; border-radius: 980px;
+            font-size: 0.85rem; font-weight: 500; color: var(--text-sub); cursor: pointer; transition: 0.2s;
+        }
+        .segment-btn:hover { color: var(--text-main); }
+        .segment-btn.active { background: var(--bg-card); color: var(--text-main); box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        .nav-btn-text { background: transparent; color: var(--blue); font-weight: 500; border: none; cursor: pointer; }
+
+        /* 5. Hero Section */
+        #hero-section { padding: 6rem 1rem 4rem; max-width: 1100px; margin: 0 auto; }
+        .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+        @media (max-width: 800px) { .hero-grid { grid-template-columns: 1fr; text-align: center; gap: 2rem; } .hero-content { order: 2; } .hero-visual { order: 1; } }
+        .hero-title {
+            font-size: 4rem; font-weight: 700; line-height: 1.05; margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--text-main) 0%, var(--text-sub) 100%); /* Dynamic Gradient */
+            -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .hero-subtitle { font-size: 1.35rem; color: var(--text-sub); font-weight: 400; max-width: 500px; margin-bottom: 2rem; }
+        .hero-visual img { width: 100%; border-radius: 24px; box-shadow: 0 20px 40px rgba(0,0,0,0.15); transition: transform 0.3s; }
+        .hero-visual img:hover { transform: scale(1.02); }
+        
+        .hero-cta-btn {
+            display: inline-block; padding: 14px 32px; background: var(--blue); color: white;
+            border-radius: 980px; font-size: 1.1rem; font-weight: 500; text-decoration: none;
+            transition: 0.2s; box-shadow: 0 4px 12px rgba(0,113,227, 0.3); border: none; cursor: pointer;
+        }
+        .hero-cta-btn:hover { background: var(--blue-hover); transform: translateY(-2px); }
+
+        /* NEW LANDING SECTIONS */
+        .landing-section { padding: 5rem 1rem; max-width: 1100px; margin: 0 auto; text-align: center; }
+        .landing-section h2 { font-size: 2.5rem; margin-bottom: 3rem; color: var(--text-main); }
+        .landing-section.alt-bg { background-color: var(--bg-input); border-radius: 32px; margin: 2rem auto; padding: 4rem 2rem; width: calc(100% - 2rem); box-sizing: border-box; }
+        
+        /* Stats Banner */
+        .stats-banner { 
+            display: flex; justify-content: space-around; flex-wrap: wrap; gap: 2rem; 
+            padding: 3rem 1rem; border-bottom: 1px solid var(--border-color); 
+            max-width: 800px; margin: 0 auto; 
+        }
+        .stat-item { text-align: center; }
+        .stat-number { font-size: 2.5rem; font-weight: 700; color: var(--text-main); display: block; margin-bottom: 0.25rem; }
+        .stat-label { color: var(--text-sub); font-size: 0.95rem; font-weight: 500; }
+
+        /* Features Grid */
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2.5rem; }
+        .feature-card { padding: 2rem; background: var(--bg-card); border-radius: 24px; box-shadow: var(--shadow-soft); border: 1px solid var(--border-color); text-align: left; transition: transform 0.3s; }
+        .feature-card:hover { transform: translateY(-5px); }
+        .feature-icon { font-size: 3rem; margin-bottom: 1rem; display: block; }
+        .feature-card h3 { font-size: 1.25rem; margin-bottom: 0.5rem; }
+        .feature-card p { font-size: 0.95rem; line-height: 1.6; }
+
+        /* Steps Grid */
+        .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 3rem; text-align: center; }
+        .step-item { position: relative; padding: 1rem; }
+        .step-icon { 
+            width: 60px; height: 60px; background: var(--white); border-radius: 50%; 
+            box-shadow: var(--shadow-soft); display: flex; align-items: center; justify-content: center; 
+            font-size: 1.5rem; margin: 0 auto 1.5rem; color: var(--blue); font-weight: 700;
+        }
+        .step-item h3 { font-size: 1.1rem; margin-bottom: 0.5rem; }
+
+        /* --- NEW AUTH OVERLAY (Separate Window Style) --- */
+        .auth-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+            z-index: 3000; display: none; align-items: center; justify-content: center;
+            opacity: 0; transition: opacity 0.3s ease;
+        }
+        .auth-overlay.active { opacity: 1; display: flex; }
+        
+        .auth-window {
+            background: var(--bg-card); width: 100%; max-width: 400px;
+            border-radius: 24px; box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            padding: 2.5rem; position: relative; overflow: hidden;
+            border: 1px solid var(--border-color);
+            transform: scale(0.95); transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .auth-overlay.active .auth-window { transform: scale(1); }
+        
+        .auth-window-header { text-align: center; margin-bottom: 2rem; }
+        .auth-window-header h2 { font-size: 1.8rem; margin-bottom: 0.5rem; }
+        .auth-window-close {
+            position: absolute; top: 15px; right: 20px; font-size: 1.5rem;
+            color: var(--text-sub); cursor: pointer; transition: 0.2s;
+        }
+        .auth-window-close:hover { color: var(--text-main); }
+        
+        .auth-toggle-text { text-align: center; margin-top: 1.5rem; font-size: 0.9rem; color: var(--text-sub); }
+        .auth-toggle-link { color: var(--blue); font-weight: 600; cursor: pointer; text-decoration: none; }
+        .auth-toggle-link:hover { text-decoration: underline; }
+
+        /* 7. Inputs */
+        .input-group { position: relative; margin-bottom: 1rem; }
+        .input-group input, .input-group select {
+            width: 100%; padding: 16px 12px 6px; 
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-m); font-size: 1rem; outline: none;
+            transition: 0.2s; background: var(--bg-input); color: var(--text-main);
+            box-sizing: border-box;
+        }
+        .input-group input:focus, .input-group select:focus { border-color: var(--blue); background: var(--bg-card); }
+        .input-group label {
+            position: absolute; left: 14px; top: 12px; font-size: 1rem;
+            color: var(--text-sub); pointer-events: none; transition: 0.2s;
+        }
+        .input-group input:focus ~ label, .input-group input:not(:placeholder-shown) ~ label,
+        .input-group select:focus ~ label, .input-group select:valid ~ label {
+            top: 4px; font-size: 0.7rem; color: var(--blue);
+        }
+
+        /* 8. Buttons */
+        .apple-btn { display: inline-block; padding: 12px 24px; border-radius: 980px; font-size: 0.95rem; font-weight: 500; cursor: pointer; transition: 0.2s; border: none; width: 100%; text-align: center; }
+        .apple-btn.primary { background: var(--blue); color: white; }
+        .apple-btn.primary:hover { background: var(--blue-hover); transform: scale(1.02); }
+        .apple-btn.secondary { background: var(--bg-input); color: var(--text-main); }
+        .apple-btn.secondary:hover { background: var(--border-color); }
+        .apple-btn.success { background: var(--green); color: white; }
+        .apple-btn.danger { background: var(--bg-input); color: var(--red); }
+        .apple-btn:disabled { background: var(--gray-medium); cursor: not-allowed; opacity: 0.7; }
+
+        /* 9. Bento Grid */
+        .bento-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; max-width: 1000px; width: 100%; margin-top: 4rem; }
+        .bento-box {
+            background: var(--bg-card); padding: 2rem; border-radius: 24px;
+            box-shadow: var(--shadow-soft); text-align: center; border: 1px solid var(--border-color);
+        }
+        .bento-icon { font-size: 2.5rem; margin-bottom: 1rem; display: block; }
+
+        /* 10. Dashboard & Layout */
+        main { padding: 0; max-width: 100%; margin: 0; } /* Reset padding for full-width landing */
+        #app-container { padding: 2rem; max-width: 1100px; margin: 0 auto; } /* App container keeps constraints */
+        
+        .section-header { margin-bottom: 1.5rem; margin-top: 3rem; }
+        .glass-card {
+            background: var(--bg-card); border: 1px solid var(--border-color);
+            border-radius: var(--radius-l); padding: 1.5rem; box-shadow: var(--shadow-soft); margin-bottom: 2rem;
+        }
+        .dashboard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+        .dashboard-item {
+            background: var(--bg-card); padding: 1rem; border-radius: var(--radius-m);
+            margin-bottom: 0.5rem; font-size: 0.9rem; display: flex;
+            flex-direction: column; /* Changed for new layout needs */
+            gap: 8px;
+            justify-content: flex-start; align-items: flex-start; border: 1px solid var(--border-color);
+        }
+        .dashboard-item-header {
+            width: 100%; display: flex; justify-content: space-between; align-items: center;
+        }
+        .item-actions button { margin-left: 5px; padding: 6px 12px; border-radius: 980px; border: none; font-size: 0.8rem; cursor: pointer; transition: 0.2s; }
+        .item-actions button:hover { transform: scale(1.05); }
+        
+        .edit-btn { background: var(--bg-input); color: var(--blue); }
+        .delete-btn { background: var(--bg-input); color: var(--red); }
+        .pay-btn { background: var(--green); color: white; }
+        .chat-btn { background: var(--blue); color: white; }
+        .accept-btn { background: var(--green); color: white; }
+        .decline-btn { background: var(--bg-input); color: var(--red); }
+        /* NEW PREMIUM CANCEL BUTTON STYLE */
+        .cancel-btn { background: var(--red); color: white; }
+        
+        .payment-info { font-size: 0.85rem; color: var(--text-sub); margin: 5px 0; background: var(--bg-input); padding: 8px; border-radius: 8px; width: 100%; box-sizing: border-box; }
+
+        /* 11. Forms & Inputs (General) */
+        .grid-form { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+        @media (max-width: 600px) { .grid-form { grid-template-columns: 1fr; } }
+        .apple-input {
+            width: 100%; padding: 12px; border-radius: var(--radius-m);
+            border: 1px solid transparent; background: var(--bg-input); color: var(--text-main);
+            margin-bottom: 1rem; font-family: inherit; font-size: 0.95rem;
+            transition: 0.2s; box-sizing: border-box;
+            -webkit-appearance: none; -moz-appearance: none; appearance: none;
+        }
+        select.apple-input, select.filter-select {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%2386868b'%3E%3Cpath fill-rule='evenodd' d='M8 11.5a.5.5 0 0 1-.354-.146l-4-4a.5.5 0 0 1 .708-.708L8 10.293l3.646-3.647a.5.5 0 0 1 .708.708l-4 4A.5.5 0 0 1 8 11.5z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat; background-position: right 12px center;
+            background-size: 16px 16px; padding-right: 40px; cursor: pointer;
+        }
+        .apple-input:focus { background: var(--bg-card); border-color: var(--blue); outline: none; }
+        .full-width { grid-column: 1 / -1; width: 100%; }
+
+        /* File Upload */
+        .file-upload-wrapper input[type="file"] { font-size: 0.9rem; background: var(--bg-input); padding: 10px; border-radius: var(--radius-m); width: 100%; color: var(--text-sub); }
+        .file-upload-wrapper input[type="file"]::file-selector-button { border: none; background: var(--bg-card); padding: 8px 12px; border-radius: 8px; color: var(--blue); font-weight: 500; margin-right: 10px; cursor: pointer; }
+
+        .unavailable-dates-manager label { display: block; font-size: 0.9rem; color: var(--text-sub); margin-bottom: 0.5rem; }
+        .date-input-row { display: flex; gap: 0.5rem; align-items: center; }
+        .date-input-row input { margin-bottom: 0; } 
+        .date-tag { background: var(--bg-input); padding: 4px 10px; border-radius: 20px; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 6px; margin: 2px; color: var(--text-main); }
+        .remove-date-btn { background: var(--text-sub); color: white; width: 16px; height: 16px; border-radius: 50%; text-align: center; line-height: 16px; cursor: pointer; font-size: 0.7rem; }
+        .icon-btn { width: 45px; height: 45px; border-radius: var(--radius-m); background: var(--bg-input); border: none; cursor: pointer; font-size: 1.5rem; color: var(--blue); flex-shrink: 0; }
+
+        /* 12. Marketplace Grid */
+        .items-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 2rem; margin-top: 2rem; }
+        .item-card { background: var(--bg-card); border-radius: var(--radius-l); overflow: hidden; transition: transform 0.3s; box-shadow: var(--shadow-soft); border: none; display: flex; flex-direction: column; }
+        .item-card:hover { transform: translateY(-5px); }
+        .item-card img { width: 100%; height: 240px; object-fit: cover; background: var(--bg-input); }
+        .item-card-content { padding: 1.25rem; flex-grow: 1; display: flex; flex-direction: column; }
+        .item-card h3 { font-size: 1.1rem; margin-bottom: 0.25rem; color: var(--text-main); }
+        .price { font-weight: 500; font-size: 0.95rem; color: var(--text-sub); }
+        .rent-btn { margin-top: auto; background: var(--bg-input); color: var(--blue); font-weight: 600; border-radius: 980px; padding: 8px; border: none; cursor: pointer; transition: 0.2s; }
+        .rent-btn:hover { background: var(--blue); color: white; }
+
+        /* 13. Filters */
+        .filter-bar { display: flex; gap: 1rem; align-items: center; }
+        .search-input { border: 1px solid var(--border-color); border-radius: 980px; padding: 8px 16px; width: 200px; background: var(--bg-input); color: var(--text-main); }
+        .filter-select { border: none; background: transparent; font-weight: 600; color: var(--blue); cursor: pointer; font-size: 0.95rem; }
+
+        /* 14. Profile View & Dark Mode */
+        .profile-header { display: flex; align-items: center; gap: 1.5rem; padding-bottom: 2rem; border-bottom: 1px solid var(--border-color); margin-bottom: 1rem; }
+        .profile-avatar { width: 80px; height: 80px; border-radius: 50%; background: linear-gradient(135deg, var(--blue), #5ac8fa); display: flex; align-items: center; justify-content: center; font-size: 2.5rem; color: white; font-weight: 700; }
+        .settings-group { margin-bottom: 2rem; }
+        .settings-group h3 { font-size: 0.8rem; text-transform: uppercase; color: var(--text-sub); margin-bottom: 0.5rem; margin-left: 10px; }
+        .settings-item { display: flex; justify-content: space-between; align-items: center; padding: 1rem; background: var(--bg-card); border-bottom: 1px solid var(--border-color); color: var(--text-main); }
+        .settings-item:first-child { border-top-left-radius: 12px; border-top-right-radius: 12px; }
+        .settings-item:last-child { border-bottom-left-radius: 12px; border-bottom-right-radius: 12px; border-bottom: none; }
+        .clickable { cursor: pointer; transition: background 0.2s; }
+        .clickable:hover { background: var(--bg-input); }
+
+        /* Toggle Switch */
+        .toggle-switch { position: relative; display: inline-block; width: 50px; height: 30px; }
+        .toggle-switch input { opacity: 0; width: 0; height: 0; }
+        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: var(--bg-input); border: 1px solid var(--border-color); transition: .4s; border-radius: 34px; }
+        .slider:before { position: absolute; content: ""; height: 22px; width: 22px; left: 4px; bottom: 3px; background-color: white; transition: .4s; border-radius: 50%; box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+        input:checked + .slider { background-color: var(--green); border-color: var(--green); }
+        input:checked + .slider:before { transform: translateX(20px); }
+
+        /* 15. Modals */
+        .modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.4); backdrop-filter: blur(10px); display: flex; align-items: center; justify-content: center; z-index: 2000; }
+        .modal-content, .modal-content-large { background: var(--bg-card); border-radius: 24px; box-shadow: 0 40px 80px rgba(0,0,0,0.25); border: none; animation: popUp 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275); padding: 1.5rem; width: 90%; max-width: 420px; max-height: 85vh; overflow-y: auto; display: flex; flex-direction: column; }
+        @keyframes popUp { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+        .details-grid { display: flex; flex-direction: column; gap: 1.25rem; }
+        .carousel-container { position: relative; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 18px; background: var(--bg-input); box-shadow: inset 0 0 0 1px rgba(0,0,0,0.05); }
+        .carousel-slide { display: flex; width: 100%; height: 100%; transition: transform 0.5s ease-in-out; }
+        .carousel-image { width: 100%; height: 100%; flex-shrink: 0; object-fit: cover; }
+        .carousel-control { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(255, 255, 255, 0.9); color: black; border: none; border-radius: 50%; width: 32px; height: 32px; font-size: 1.2rem; cursor: pointer; display: flex; align-items: center; justify-content: center; padding-bottom: 3px; }
+        .carousel-control.prev { left: 10px; } .carousel-control.next { right: 10px; }
+        .details-content { text-align: left; }
+        #details-item-name { font-size: 1.4rem; margin-bottom: 0.25rem; font-weight: 700; color: var(--text-main); }
+        .price-large { font-size: 1.2rem; font-weight: 600; color: var(--blue); margin: 0.25rem 0 0.75rem; }
+        .description-text { color: var(--text-sub); line-height: 1.5; font-size: 0.95rem; margin-bottom: 1.5rem; }
+        .date-picker-container { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 1rem; }
+        .close-text-btn { align-self: center; margin-top: 1rem; padding: 8px 20px; background: var(--bg-input); border-radius: 20px; font-size: 0.85rem; font-weight: 500; border: none; cursor: pointer; color: var(--text-sub); }
+        .close-icon { position: absolute; top: 15px; right: 15px; background: var(--bg-input); color: var(--text-sub); width: 28px; height: 28px; border-radius: 50%; text-align: center; line-height: 28px; cursor: pointer; font-size: 1.2rem; }
+
+        /* Chat */
+        .chat-content { height: 500px; }
+        .chat-header-bar { border-bottom: 1px solid var(--border-color); padding-bottom: 10px; display: flex; justify-content: space-between; }
+        .chat-messages { background: var(--bg-card); flex-grow: 1; overflow-y: auto; padding: 1rem 0; }
+        .chat-message { padding: 10px 16px; border-radius: 18px; margin-bottom: 4px; max-width: 75%; font-size: 0.95rem; word-wrap: break-word; }
+        .chat-message.sent { background: var(--blue); color: white; border-bottom-right-radius: 4px; margin-left: auto; }
+        .chat-message.received { background: var(--bg-input); color: var(--text-main); border-bottom-left-radius: 4px; align-self: flex-start; }
+        #chat-form { border: 1px solid var(--border-color); border-radius: 980px; padding: 4px; display: flex; align-items: center; margin-top: auto; }
+        #chat-message-input { background: transparent; padding: 8px 16px; flex-grow: 1; outline: none; border: none; color: var(--text-main); }
+        .send-btn { background: var(--blue); color: white; width: 32px; height: 32px; border-radius: 50%; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; padding-bottom: 4px; }
+
+        /* Rating Stars */
+        .star-rating-input .star { font-size: 2rem; color: var(--text-sub); cursor: pointer; transition: 0.2s; }
+        .star-rating-input .star:hover, .star-rating-input .star.filled { color: var(--orange); }
+        .rating-display .star-icon, .rating-display-large .star-icon { color: var(--orange); }
+
+        /* Footer */
+        .apple-footer { text-align: center; padding: 3rem; color: var(--text-sub); font-size: 0.8rem; border-top: 1px solid var(--border-color); margin-top: 4rem; }
+
+        /* Explore Banner */
+        .explore-banner {
+            background: var(--black); border-radius: 24px; padding: 3rem; margin-bottom: 2rem; position: relative; overflow: hidden; color: white; display: flex; align-items: center; justify-content: space-between;
+        }
+        .explore-banner img { position: absolute; right: 0; top: 0; width: 60%; height: 100%; object-fit: cover; opacity: 0.5; mask-image: linear-gradient(to left, #000, transparent); -webkit-mask-image: linear-gradient(to left, black, transparent); }
+        .banner-text { z-index: 2; max-width: 60%; }
+        .banner-text h2 { font-size: 2.5rem; background: linear-gradient(to right, #fff, #aaa); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 0.5rem;}
+        .banner-text p { color: #d1d1d6; font-size: 1.1rem; margin: 0; }
+        
+        /* Message Modal Styles */
+        .msg-title { margin-bottom: 10px; font-size: 1.2rem; }
+        .msg-text { margin-bottom: 20px; color: var(--text-sub); }
+        .msg-buttons { display: flex; gap: 10px; width: 100%; }
+        
+        /* Privacy/Terms Content Styles */
+        .policy-text { line-height: 1.6; color: var(--text-sub); text-align: left; }
+        .policy-text h3 { color: var(--text-main); margin-top: 1rem; margin-bottom: 0.5rem; font-size: 1.1rem; }
+        .policy-text ul { padding-left: 20px; margin-bottom: 1rem; }
+        .policy-text li { margin-bottom: 0.5rem; }
+        
+        /* Terms Agreement Checkbox */
+        .terms-agreement {
+            display: flex; align-items: flex-start; gap: 10px; margin-bottom: 1rem; font-size: 0.85rem; color: var(--text-sub);
+        }
+        .terms-agreement input {
+            width: 18px; height: 18px; margin-top: 2px;
+        }
+        .terms-link {
+            color: var(--blue); text-decoration: none; font-weight: 500; cursor: pointer;
+        }
+        .terms-link:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <!-- SAFE AREA FOR APP -->
+<div style="padding-top: env(safe-area-inset-top, 0px);"></div>
+    <header>
+        <div class="header-content">
+            <h1 class="brand-logo">Rent It Campus</h1>
+            
+            <!-- NEW: Right Corner Auth Buttons -->
+            <div id="header-auth-buttons" class="header-auth">
+                <button class="btn-text" id="header-login-btn">Log In</button>
+                <button class="apple-btn primary btn-small" id="header-signup-btn">Sign Up</button>
+            </div>
+
+            <nav id="app-nav" style="display: none;">
+                <div class="segmented-control">
+                    <button class="segment-btn active" id="nav-explore">Explore</button>
+                    <button class="segment-btn" id="nav-dashboard">Dashboard</button>
+                    <button class="segment-btn" id="nav-list">List</button>
+                    <button class="segment-btn" id="nav-profile">Profile</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div id="landing-container">
+            <!-- Hero Section -->
+            <div id="hero-section">
+                <div class="hero-grid">
+                    <div class="hero-content">
+                        <h1 class="hero-title">Rent smart.<br>Earn more.</h1>
+                        <p class="hero-subtitle">The premium peer-to-peer marketplace designed exclusively for your campus lifestyle.</p>
+                        <button class="hero-cta-btn" id="hero-cta">Start Renting Today</button>
+                    </div>
+                    <div class="hero-visual">
+                        <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=1470&auto=format&fit=crop" alt="Campus Life" class="hero-img">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Banner -->
+            <div class="stats-banner">
+                <div class="stat-item">
+                    <span class="stat-number">25+</span>
+                    <span class="stat-label">Universities</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">1k+</span>
+                    <span class="stat-label">Items Listed</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">Secure</span>
+                    <span class="stat-label">Verified Users</span>
+                </div>
+            </div>
+
+            <!-- Value Proposition -->
+            <section class="landing-section" id="features">
+                <h2>Why Rent It Campus?</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <span class="feature-icon">💰</span>
+                        <h3>Save Money</h3>
+                        <p>Don't buy expensive gear you only need once. Rent calculators, cameras, and more for a fraction of the cost.</p>
+                    </div>
+                    <div class="feature-card">
+                        <span class="feature-icon">📈</span>
+                        <h3>Earn Cash</h3>
+                        <p>Turn your idle items into income. List your bike, books, or electronics safely within your campus community.</p>
+                    </div>
+                    <div class="feature-card">
+                        <span class="feature-icon">🔒</span>
+                        <h3>Safe & Secure</h3>
+                        <p>Verified student profiles and secure payments ensure a trustworthy environment for every transaction.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- How It Works -->
+            <section class="landing-section alt-bg" id="how-it-works">
+                <h2>How It Works</h2>
+                <div class="steps-grid">
+                    <div class="step-item">
+                        <div class="step-icon">1</div>
+                        <h3>Sign Up</h3>
+                        <p>Create an account with your college email.</p>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-icon">2</div>
+                        <h3>Connect</h3>
+                        <p>Browse listings or post your own items.</p>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-icon">3</div>
+                        <h3>Exchange</h3>
+                        <p>Meet on campus to hand over the item.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Footer -->
+            <footer class="footer-container">
+                <div class="footer-links">
+                    <span class="footer-link" onclick="document.getElementById('terms-modal').style.display='flex'">Terms of Service</span>
+                    <span class="footer-link" onclick="document.getElementById('privacy-modal').style.display='flex'">Privacy Policy</span>
+                    <span class="footer-link" id="openSupportFooterBtn">Support</span>
+                </div>
+                <p class="copyright">&copy; 2025 Rent It Campus. All rights reserved.</p>
+            </footer>
+        </div>
+
+        <div id="app-container" style="display: none;">
+            
+            <div id="view-explore" class="app-view fade-in">
+                <div class="explore-banner">
+                    <div class="banner-text">
+                        <h2>Welcome to Campus</h2>
+                        <p>Find gear, rent books, and save money today.</p>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=1470&auto=format&fit=crop" alt="Banner">
+                </div>
+
+                <div class="explore-header">
+                    <div class="explore-text">
+                        <h3>Latest Listings</h3>
+                    </div>
+                    <div class="filter-bar-floating">
+                        <!-- University Filter -->
+                        <select id="universityFilter" class="filter-select" style="margin-right:10px; color:var(--text-sub);">
+                            <option value="All">All Campuses</option>
+                        </select>
+                        
+                        <input type="text" id="searchInput" class="search-input" placeholder="Search items...">
+                        <select id="categoryFilter" class="filter-select">
+                            <option value="All">All</option>
+                            <option value="Electronics">Electronics</option>
+                            <option value="Books">Books</option>
+                            <option value="Vehicles">Vehicles</option>
+                            <option value="Sports">Sports</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="items-container" class="items-grid"></div>
+            </div>
+
+            <div id="view-dashboard" class="app-view fade-in" style="display: none;">
+                <div class="section-header"><h2>My Activity</h2></div>
+                <div class="dashboard-grid">
+                    <div id="lending-container" class="glass-card">
+                        <h3>Lending</h3>
+                        <div id="my-items-list" class="list-container"></div>
+                    </div>
+                    <div id="requests-container" class="glass-card">
+                        <h3>Requests</h3>
+                        <div id="incoming-requests-list" class="list-container"></div>
+                    </div>
+                    <div id="renting-container" class="glass-card">
+                        <h3>Renting</h3>
+                        <div id="my-rentals-list" class="list-container"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="view-list" class="app-view fade-in" style="display: none;">
+                <div class="form-container-centered">
+                    <section class="add-item-section glass-card">
+                        <div class="section-header-center">
+                            <h2>List an Item</h2>
+                            <p>Share your stuff and earn money.</p>
+                        </div>
+                        <form id="addItemForm" class="grid-form">
+                            <div class="form-col">
+                                <input type="text" id="itemName" class="apple-input" placeholder="Item Name" required>
+                                <select id="itemCategory" class="apple-input" required>
+                                    <option value="" disabled selected>Category</option>
+                                    <option value="Electronics">Electronics</option>
+                                    <option value="Books">Books</option>
+                                    <option value="Vehicles">Vehicles</option>
+                                    <option value="Sports">Sports</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                                <input type="number" id="itemPrice" class="apple-input" placeholder="Price per day (₹)" required>
+                            </div>
+                            <div class="form-col">
+                                <div class="file-upload-wrapper">
+                                    <label for="itemPhotos" class="file-label">Choose Photos</label>
+                                    <input type="file" id="itemPhotos" accept="image/*" multiple required>
+                                </div>
+                                <div class="unavailable-dates-manager">
+                                    <label>Unavailable Dates</label>
+                                    <div class="date-input-row">
+                                        <input type="date" id="itemUnavailableDate" class="apple-input">
+                                        <button type="button" id="addDateBtn" class="icon-btn">+</button>
+                                    </div>
+                                    <div id="unavailable-dates-list" class="date-list"></div>
+                                </div>
+                            </div>
+                            <textarea id="itemDescription" class="apple-input full-width" placeholder="Brief Description" required></textarea>
+                            <button type="submit" class="apple-btn primary full-width">Publish Item</button>
+                        </form>
+                    </section>
+                </div>
+            </div>
+
+            <div id="view-profile" class="app-view fade-in" style="display: none;">
+                <div class="form-container-centered">
+                    
+                    <div class="glass-card">
+                        <div class="profile-header">
+                            <div class="profile-avatar" id="profile-avatar-letter">U</div>
+                            <div class="profile-info">
+                                <h2 id="profile-name-display">Member</h2>
+                                <p id="profile-email-display">user@example.com</p>
+                                <p id="profile-university-display" style="font-size: 0.9rem; color: var(--blue);">Campus Not Set</p>
+                            </div>
+                        </div>
+                        <button id="openEditProfileBtn" class="apple-btn secondary">Edit Profile</button>
+                    </div>
+
+                    <div class="settings-group">
+                        <h3>Preferences</h3>
+                        <div class="settings-item">
+                            <span>Dark Mode</span>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="darkModeToggle">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="settings-item">
+                            <span>Email Notifications</span>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="settings-group">
+                        <h3>Legal</h3>
+                        <div class="settings-item clickable" id="openPrivacyBtn">
+                            <span>Privacy Policy</span>
+                            <span>›</span>
+                        </div>
+                        <div class="settings-item clickable" id="openTermsBtn">
+                            <span>Terms & Conditions</span>
+                            <span>›</span>
+                        </div>
+                    </div>
+
+                    <div class="settings-group">
+                        <h3>Support</h3>
+                        <div class="settings-item clickable" id="openSupportBtn">
+                            <span>Help & Support</span>
+                            <span>›</span>
+                        </div>
+                    </div>
+
+                    <button id="profileSignOutBtn" class="apple-btn danger full-width">Sign Out</button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- NEW: AUTH OVERLAY (SEPARATE WINDOW STYLE) -->
+    <div id="auth-overlay" class="auth-overlay">
+        <!-- Sign Up Window -->
+        <div class="auth-window" id="signup-window" style="display: none;">
+            <span class="auth-window-close">&times;</span>
+            <div class="auth-window-header">
+                <h2>Create Account</h2>
+                <p>Join your campus marketplace.</p>
+            </div>
+            <form id="signUpFormOverlay">
+                <div class="input-group">
+                    <input type="email" id="signUpEmailOverlay" placeholder=" " required>
+                    <label>College Email</label>
+                </div>
+                <div class="input-group">
+                    <input type="tel" id="signUpPhoneOverlay" placeholder=" " required>
+                    <label>WhatsApp Number</label>
+                </div>
+                <!-- University Select -->
+                <div class="input-group">
+                    <select id="signUpUniversityOverlay" required></select>
+                    <label>University</label>
+                </div>
+                <div class="input-group">
+                    <input type="password" id="signUpPasswordOverlay" placeholder=" " required>
+                    <label>Password</label>
+                </div>
+                
+                <!-- Terms Agreement Checkbox -->
+                <div class="terms-agreement">
+                    <input type="checkbox" id="termsCheckOverlay" required>
+                    <label for="termsCheckOverlay">
+                        I agree to the <span class="terms-link" id="link-terms-overlay">Terms & Conditions</span> and <span class="terms-link" id="link-privacy-overlay">Privacy Policy</span>.
+                    </label>
+                </div>
+
+                <button type="submit" id="btn-signup-overlay" class="apple-btn primary full-width" disabled>Create Account</button>
+                <div class="auth-toggle-text">
+                    Already have an account? <span class="auth-toggle-link" id="switch-to-login">Log In</span>
+                </div>
+            </form>
+        </div>
+
+        <!-- Log In Window -->
+        <div class="auth-window" id="login-window" style="display: none;">
+            <span class="auth-window-close">&times;</span>
+            <div class="auth-window-header">
+                <h2>Welcome Back</h2>
+                <p>Log in to continue renting.</p>
+            </div>
+            <form id="logInFormOverlay">
+                <div class="input-group">
+                    <input type="email" id="logInEmailOverlay" placeholder=" " required>
+                    <label>College Email</label>
+                </div>
+                <div class="input-group">
+                    <input type="password" id="logInPasswordOverlay" placeholder=" " required>
+                    <label>Password</label>
+                </div>
+                <button type="submit" id="btn-login-overlay" class="apple-btn secondary full-width">Sign In</button>
+                <div class="auth-toggle-text">
+                    Don't have an account? <span class="auth-toggle-link" id="switch-to-signup">Sign Up</span>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div id="item-details-modal" class="modal" style="display: none;">
+        <div class="modal-content-large">
+            <div class="details-grid">
+                <div class="carousel-container">
+                    <div class="carousel-slide"></div>
+                    <button class="carousel-control prev">&#8249;</button>
+                    <button class="carousel-control next">&#8250;</button>
+                    <div class="carousel-dots"></div>
+                </div>
+                <div class="details-content">
+                    <h2 id="details-item-name"></h2>
+                    <div class="rating-display-large" id="details-item-rating"></div>
+                    <p class="price-large" id="details-item-price"></p>
+                    <p class="description-text" id="details-item-description"></p>
+                    <form id="modal-rental-form" style="display: none;">
+                        <div class="date-picker-container">
+                            <div class="date-field"><label>Start</label><input type="date" id="modal-startDate" required></div>
+                            <div class="date-field"><label>End</label><input type="date" id="modal-endDate" required></div>
+                        </div>
+                        <button type="submit" class="apple-btn success full-width">Request to Rent</button>
+                    </form>
+                    <div class="review-section">
+                        <h3>Reviews</h3>
+                        <div id="details-review-list"></div>
+                    </div>
+                </div>
+            </div>
+            <button id="new-close-btn" class="close-text-btn">Close</button>
+        </div>
+    </div>
+
+    <div id="chat-modal" class="modal" style="display: none;">
+        <div class="modal-content chat-content">
+            <div class="chat-header-bar">
+                <h2 id="chat-header">Chat</h2>
+                <span id="close-chat-modal" class="close-icon">&times;</span>
+            </div>
+            <div class="chat-messages" id="chat-messages"></div>
+            <form id="chat-form">
+                <input type="text" id="chat-message-input" placeholder="iMessage..." required>
+                <button type="submit" class="send-btn">↑</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="review-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span id="close-review-modal" class="close-icon">&times;</span>
+            <h2>Write Review</h2>
+            <form id="reviewForm">
+                <input type="hidden" id="reviewRentalId"><input type="hidden" id="reviewItemId">
+                <div class="star-rating-input">
+                    <span class="star" data-value="1">★</span><span class="star" data-value="2">★</span><span class="star" data-value="3">★</span><span class="star" data-value="4">★</span><span class="star" data-value="5">★</span>
+                </div>
+                <textarea id="reviewText" class="apple-input" placeholder="Details..." required></textarea>
+                <button type="submit" class="apple-btn primary">Submit</button>
+            </form>
+        </div>
+    </div>
+    
+    <div id="edit-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span id="close-modal" class="close-icon">&times;</span>
+            <h2>Edit Item</h2>
+            <form id="editItemForm">
+                <input type="hidden" id="editItemId">
+                <input type="text" id="editItemName" class="apple-input" required>
+                <input type="number" id="editItemPrice" class="apple-input" required>
+                <textarea id="editItemDescription" class="apple-input" required></textarea>
+                <button type="submit" class="apple-btn primary">Save</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="edit-profile-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span id="close-edit-profile" class="close-icon">&times;</span>
+            <h2>Edit Profile</h2>
+            <form id="editProfileForm">
+                <div class="input-group">
+                    <input type="text" id="editProfileName" class="apple-input" placeholder=" " required>
+                    <label>Full Name</label>
+                </div>
+                <!-- University Edit -->
+                <div class="input-group">
+                    <select id="editProfileUniversity" required></select>
+                    <label>University</label>
+                </div>
+                <button type="submit" class="apple-btn primary">Save Changes</button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- NEW CONFIRMATION MODAL -->
+    <div id="confirmation-modal" class="modal" style="display: none;">
+        <div class="modal-content" style="max-width:320px; text-align:center;">
+            <h2 class="msg-title">Are you sure?</h2>
+            <p class="msg-text">This item will be permanently deleted.</p>
+            <div class="msg-buttons">
+                <button id="cancel-delete-btn" class="apple-btn secondary">Cancel</button>
+                <button id="confirm-delete-btn" class="apple-btn danger">Yes, Proceed</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- NEW ALERT MODAL -->
+    <div id="alert-modal" class="modal" style="display: none;">
+        <div class="modal-content" style="max-width:320px; text-align:center;">
+            <h2 id="alert-title" class="msg-title">Notification</h2>
+            <p id="alert-msg" class="msg-text"></p>
+            <button id="alert-ok-btn" class="apple-btn primary">OK</button>
+        </div>
+    </div>
+
+    <!-- PRIVACY POLICY MODAL -->
+    <div id="privacy-modal" class="modal" style="display: none;">
+        <div class="modal-content-large">
+            <span id="close-privacy-modal" class="close-icon">&times;</span>
+            <h2>Privacy Policy</h2>
+            <div class="policy-text">
+                <p>Last Updated: November 2025</p>
+                
+                <h3>1. Information We Collect</h3>
+                <p>We collect information necessary to facilitate peer-to-peer rentals on Rent It Campus, including:</p>
+                <ul>
+                    <li><strong>Account Information:</strong> College Email, Name, and Phone Number (for WhatsApp communication).</li>
+                    <li><strong>Verification Data (KYC):</strong> To ensure community safety, we may request student IDs or government-issued IDs (Aadhaar, etc.) as per our Lender Agreement.</li>
+                    <li><strong>Listing Data:</strong> Photos, descriptions, and pricing of items you list.</li>
+                </ul>
+
+                <h3>2. How We Use Your Information</h3>
+                <ul>
+                    <li>To verify student status and eligibility (must be 18+ and enrolled).</li>
+                    <li>To facilitate communication between Lenders and Borrowers.</li>
+                    <li>To process transactions and platform commissions.</li>
+                    <li>To resolve disputes and enforce our Terms of Service.</li>
+                </ul>
+
+                <h3>3. Information Sharing</h3>
+                <p>We respect your privacy. We do not sell your personal data. Your contact information is only shared with another user once a rental request has been accepted to facilitate the handover.</p>
+
+                <h3>4. Security</h3>
+                <p>We implement security measures to protect your data. However, please note that no method of transmission over the internet is 100% secure.</p>
+            </div>
+            <button class="apple-btn primary" onclick="document.getElementById('privacy-modal').style.display='none'" style="margin-top:1rem;">Close</button>
+        </div>
+    </div>
+
+    <!-- TERMS & CONDITIONS MODAL -->
+    <div id="terms-modal" class="modal" style="display: none;">
+        <div class="modal-content-large">
+            <span id="close-terms-modal" class="close-icon">&times;</span>
+            <h2>Terms & Conditions</h2>
+            <div class="policy-text">
+                <p>Last Updated: November 2025</p>
+                <p>By using Rent It Campus, you agree to these binding terms.</p>
+
+                <h3>1. Eligibility</h3>
+                <p>You must be a currently enrolled student at the selected university and at least 18 years old. You must complete KYC verification if requested.</p>
+
+                <h3>2. Peer-to-Peer Rental Agreement</h3>
+                <ul>
+                    <li><strong>Lenders:</strong> You warrant that you are the legal owner of items listed. You are responsible for ensuring items are safe, functional, and accurately described.</li>
+                    <li><strong>Borrowers:</strong> You are fully responsible for the item during the rental period. You agree to return items on time and in the same condition.</li>
+                </ul>
+
+                <h3>3. Fees and Payments</h3>
+                <ul>
+                    <li><strong>Rental Fee:</strong> Payable in full via the platform's payment gateway.</li>
+                    <li><strong>Commission:</strong> Rent It Campus deducts a service fee from the rental price.</li>
+                    <li><strong>Late Fees:</strong> Items returned late may incur daily penalties as specified in the rental agreement.</li>
+                </ul>
+
+                <h3>4. Liability & Damage</h3>
+                <p>Rent It Campus is a facilitator. We are not liable for property damage or personal injury. If an item is damaged, lost, or stolen:</p>
+                <ul>
+                    <li>The Borrower is liable for repair or replacement costs up to the declared value.</li>
+                    <li>Security deposits (if applicable) may be used to cover these costs.</li>
+                </ul>
+
+                <h3>5. Disputes</h3>
+                <p>In case of a dispute, Rent It Campus acts as a neutral arbitrator. Our decision, based on evidence provided (photos, chat logs), is final and binding.</p>
+            </div>
+            <button class="apple-btn primary" onclick="document.getElementById('terms-modal').style.display='none'" style="margin-top:1rem;">I Agree</button>
+        </div>
+    </div>
+
+    <!-- SUPPORT MODAL -->
+    <div id="support-modal" class="modal" style="display: none;">
+        <div class="modal-content" style="text-align: center;">
+            <span id="close-support-modal" class="close-icon">&times;</span>
+            <h2>Contact Support</h2>
+            <p style="color: var(--text-sub); margin-bottom: 1.5rem;">Need help with a rental or account?</p>
+            <a href="mailto:rentitcampus@gmail.com" class="apple-btn primary" style="text-decoration: none; display: inline-block; width: auto; padding: 12px 32px;">
+                Email Us
+            </a>
+            <p style="margin-top: 1rem; font-weight: 500;">rentitcampus@gmail.com</p>
+        </div>
+    </div>
+
+    <script type="module">
+    // script.js - MERGED & FIXED
+
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { 
+        getDatabase, 
+        ref, 
+        push, 
+        onValue, 
+        query, 
+        orderByChild, 
+        equalTo, 
+        update, 
+        get, 
+        remove, 
+        set, 
+        off 
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+    import { 
+        getAuth, 
+        createUserWithEmailAndPassword, 
+        signInWithEmailAndPassword, 
+        onAuthStateChanged, 
+        signOut 
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { 
+        getStorage, 
+        ref as storageRef, 
+        uploadBytes, 
+        getDownloadURL 
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
+   
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyCq92pqhKFVnhRjwE8EiUPOOGTMybx_YtI",
+        authDomain: "rent-it-camp.firebaseapp.com",
+        databaseURL: "https://rent-it-camp-default-rtdb.firebaseio.com",
+        projectId: "rent-it-camp",
+        storageBucket: "rent-it-camp.firebasestorage.app",
+        messagingSenderId: "68385266338",
+        appId: "1:68385266338:web:014773e93dfbd4e12095fb",
+        measurementId: "G-KKSBQ4QN99"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const database = getDatabase(app);
+    const auth = getAuth(app);
+    const storage = getStorage(app);
+    // ❌ functions ab use nahi kar rahe
+    const itemsInDB = ref(database, "items");
+    const rentalsInDB = ref(database, "rentals");
+    const usersInDB = ref(database, "users");
+    const reviewsInDB = ref(database, "reviews");
+    const chatsInDB = ref(database, "chats");
+
+    // ⬇️ yahan se aage tera baaki pura JS same rahega (let currentImageIndex..., etc.) 
+
+        let currentImageIndex = 0, itemImages = [], currentItemId = null, unavailableDates = [], 
+            allMarketplaceItems = {}, currentUser = null, userProfile = null, currentRating = 0, 
+            currentChatId = null, currentChatListener = null; 
+        
+        // Confirmation Modal State (Replaces simple tracking id)
+        let confirmationTargetId = null;
+        let confirmationType = null; // 'DELETE_ITEM' or 'CANCEL_RENTAL'
+
+        // --- UNIVERSITY LIST ---
+        const universities = [
+            "Select University",
+            "Jain University (Jayanagar Campus)",
+            "PES University",
+            "Christ University",
+            "Reva University",
+            "Alliance University",
+            "MS Ramaiah University of Applied Sciences",
+            "Dayananda Sagar University",
+            "CMR University",
+            "Presidency University",
+            "St. Joseph's University",
+            "Kristu Jayanti (Deemed to be University)",
+            "Garden City University",
+            "Atria University",
+            "RV University",
+            "Delhi University",
+            "Mumbai University",
+            "IIT Bombay",
+            "IIT Delhi",
+            "IIT Madras",
+            "BITS Pilani",
+            "Manipal University",
+            "VIT Vellore",
+            "Bangalore University",
+            "Amity University",
+            "Chandigarh University",
+            "Other"
+        ];
+
+        // Refs
+        let landingContainer, appContainer, appNav, 
+            navExplore, navDashboard, navList, navProfile, 
+            viewExplore, viewDashboard, viewList, viewProfile,
+            profileEmailDisplay, profileNameDisplay, profileUniversityDisplay, profileAvatarLetter, darkModeToggle, profileSignOutBtn,
+            openEditProfileBtn, editProfileModal, closeEditProfileBtn, editProfileForm, headerAuthButtons;
+
+        // Custom Modal Refs
+        let confirmModal, alertModal, alertTitle, alertMsg;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Init Elements
+            landingContainer = document.getElementById('landing-container'); // NEW
+            appContainer = document.getElementById('app-container');
+            appNav = document.getElementById('app-nav');
+            headerAuthButtons = document.getElementById('header-auth-buttons');
+            
+            navExplore = document.getElementById('nav-explore');
+            navDashboard = document.getElementById('nav-dashboard');
+            navList = document.getElementById('nav-list');
+            navProfile = document.getElementById('nav-profile');
+            
+            viewExplore = document.getElementById('view-explore');
+            viewDashboard = document.getElementById('view-dashboard');
+            viewList = document.getElementById('view-list');
+            viewProfile = document.getElementById('view-profile');
+            
+            profileEmailDisplay = document.getElementById('profile-email-display');
+            profileNameDisplay = document.getElementById('profile-name-display');
+            profileUniversityDisplay = document.getElementById('profile-university-display');
+            profileAvatarLetter = document.getElementById('profile-avatar-letter');
+            darkModeToggle = document.getElementById('darkModeToggle');
+            profileSignOutBtn = document.getElementById('profileSignOutBtn');
+
+            // Edit Profile Elements
+            openEditProfileBtn = document.getElementById('openEditProfileBtn');
+            editProfileModal = document.getElementById('edit-profile-modal');
+            closeEditProfileBtn = document.getElementById('close-edit-profile');
+            editProfileForm = document.getElementById('editProfileForm');
+            
+            // Custom Modals
+            confirmModal = document.getElementById('confirmation-modal');
+            alertModal = document.getElementById('alert-modal');
+            alertTitle = document.getElementById('alert-title');
+            alertMsg = document.getElementById('alert-msg');
+
+            // Populate Dropdowns
+            // Note: Now we have overlay dropdowns to populate too
+            populateDropdown('signUpUniversityOverlay', universities);
+            populateDropdown('editProfileUniversity', universities);
+            populateDropdown('universityFilter', universities.filter(u => u !== "Select University"));
+
+            // Auth Listeners
+            onAuthStateChanged(auth, handleAuthStateChange);
+            // New Overlay Form Listeners
+            document.getElementById('signUpFormOverlay').addEventListener('submit', handleSignUp);
+            document.getElementById('logInFormOverlay').addEventListener('submit', handleLogIn);
+            
+            // Navigation Listeners
+            navExplore.addEventListener('click', () => showView('explore'));
+            navDashboard.addEventListener('click', () => showView('dashboard'));
+            navList.addEventListener('click', () => showView('list'));
+            navProfile.addEventListener('click', () => showView('profile'));
+            
+            // Dark Mode Listener
+            if(darkModeToggle) {
+                const savedTheme = localStorage.getItem('theme');
+                if (savedTheme === 'dark') {
+                    document.body.setAttribute('data-theme', 'dark');
+                    darkModeToggle.checked = true;
+                }
+                darkModeToggle.addEventListener('change', (e) => {
+                    if (e.target.checked) {
+                        document.body.setAttribute('data-theme', 'dark');
+                        localStorage.setItem('theme', 'dark');
+                    } else {
+                        document.body.removeAttribute('data-theme');
+                        localStorage.setItem('theme', 'light');
+                    }
+                });
+            }
+
+            // Profile Actions
+            if(profileSignOutBtn) {
+                profileSignOutBtn.addEventListener('click', () => {
+                    signOut(auth).catch((error) => customAlert("Error", error.message));
+                });
+            }
+            
+            // Edit Profile Listeners
+            if(openEditProfileBtn) openEditProfileBtn.addEventListener('click', () => {
+                document.getElementById('editProfileName').value = profileNameDisplay.textContent;
+                document.getElementById('editProfileUniversity').value = userProfile?.university || "Select University";
+                editProfileModal.style.display = 'flex';
+            });
+            if(closeEditProfileBtn) closeEditProfileBtn.addEventListener('click', () => editProfileModal.style.display = 'none');
+            if(editProfileForm) editProfileForm.addEventListener('submit', handleEditProfile);
+
+            // Modal Listeners
+            document.getElementById('cancel-delete-btn').addEventListener('click', () => confirmModal.style.display = 'none');
+            document.getElementById('confirm-delete-btn').addEventListener('click', handleConfirmationAction);
+            document.getElementById('alert-ok-btn').addEventListener('click', () => alertModal.style.display = 'none');
+
+            setupAppListeners();
+        });
+
+        // --- NEW: Email Domain Validation ---
+        function isStudentEmail(email) {
+            // Check for whitelist
+            const developerEmails = ['mrbabapw@gmail.com', 'satyamvlogs631@gmail.com'];
+            if (developerEmails.includes(email.toLowerCase())) return true;
+
+            // Check for common educational domains or university TLDs
+            // Block generic public providers
+            const forbiddenProviders = ['gmail.com', 'yahoo.com', 'hotmail.com', 'outlook.com', 'icloud.com', 'aol.com'];
+            const domain = email.split('@')[1];
+            
+            if (!domain) return false;
+            
+            // Return false if domain is in the forbidden list
+            if (forbiddenProviders.includes(domain.toLowerCase())) {
+                return false;
+            }
+            return true;
+        }
+
+        // --- CUSTOM ALERT FUNCTION ---
+        function customAlert(title, message) {
+            alertTitle.textContent = title;
+            alertMsg.textContent = message;
+            alertModal.style.display = 'flex';
+        }
+
+        function populateDropdown(id, options) {
+            const select = document.getElementById(id);
+            if (!select) return;
+            if (id !== 'universityFilter') { select.innerHTML = ''; }
+            
+            options.forEach(opt => {
+                const option = document.createElement('option');
+                option.value = opt;
+                option.textContent = opt;
+                if(opt === "Select University") option.disabled = true;
+                select.appendChild(option);
+            });
+            if(id !== 'universityFilter') select.value = "Select University";
+        }
+
+        function showView(viewName) {
+            viewExplore.style.display = 'none';
+            viewDashboard.style.display = 'none';
+            viewList.style.display = 'none';
+            viewProfile.style.display = 'none';
+            navExplore.classList.remove('active');
+            navDashboard.classList.remove('active');
+            navList.classList.remove('active');
+            navProfile.classList.remove('active');
+            document.getElementById(`view-${viewName}`).style.display = 'block';
+            document.getElementById(`nav-${viewName}`).classList.add('active');
+        }
+
+        function handleAuthStateChange(user) {
+            currentUser = user;
+            if (!landingContainer) landingContainer = document.getElementById('landing-container');
+            if (!appContainer) appContainer = document.getElementById('app-container');
+            if (!appNav) appNav = document.getElementById('app-nav');
+            
+            if (user) {
+                // HIDE LANDING & SHOW APP
+                if(landingContainer) landingContainer.style.display = 'none'; 
+                
+                if(appContainer) appContainer.style.display = 'block';
+                if(appNav) appNav.style.display = 'block';
+                if(headerAuthButtons) headerAuthButtons.style.display = 'none'; // Hide login/signup buttons
+                
+                // Close Auth Overlay if open
+                const overlay = document.getElementById('auth-overlay');
+                if(overlay) overlay.classList.remove('active');
+                
+                get(ref(database, `users/${user.uid}`)).then((snapshot) => {
+                    if (snapshot.exists()) {
+                        userProfile = snapshot.val();
+                        const name = userProfile.name || "Member"; 
+                        const uni = userProfile.university || "Campus Not Set";
+
+                        if(profileNameDisplay) profileNameDisplay.textContent = name;
+                        if(profileUniversityDisplay) profileUniversityDisplay.textContent = uni;
+                        if(profileAvatarLetter) profileAvatarLetter.textContent = name.charAt(0).toUpperCase();
+
+                        if(userProfile.university && userProfile.university !== "Select University") {
+                            document.getElementById('universityFilter').value = userProfile.university;
+                        }
+                    } else {
+                        if(profileNameDisplay) profileNameDisplay.textContent = "Member";
+                    }
+                    if(profileEmailDisplay) profileEmailDisplay.textContent = user.email;
+                    listenForAllItems(); 
+                });
+
+                showView('explore');
+                updateDashboard();
+            } else {
+                // SHOW LANDING
+                if(landingContainer) landingContainer.style.display = 'block';
+                
+                if(appContainer) appContainer.style.display = 'none';
+                if(appNav) appNav.style.display = 'none';
+                if(headerAuthButtons) headerAuthButtons.style.display = 'flex'; // Show login/signup buttons
+                allMarketplaceItems = {};
+            }
+        }
+
+        function handleEditProfile(e) {
+            e.preventDefault();
+            const newName = document.getElementById('editProfileName').value;
+            const newUni = document.getElementById('editProfileUniversity').value;
+            
+            if(!newName.trim()) return customAlert("Error", "Please enter a name.");
+            if(newUni === "Select University") return customAlert("Error", "Please select a valid university.");
+
+            const updates = { name: newName, university: newUni };
+            
+            update(ref(database, `users/${currentUser.uid}`), updates)
+                .then(() => {
+                    profileNameDisplay.textContent = newName;
+                    profileUniversityDisplay.textContent = newUni;
+                    profileAvatarLetter.textContent = newName.charAt(0).toUpperCase();
+                    if(userProfile) { userProfile.name = newName; userProfile.university = newUni; }
+                    document.getElementById('universityFilter').value = newUni;
+                    displayFilteredItems();
+                    editProfileModal.style.display = 'none';
+                    customAlert("Success", "Profile updated!");
+                })
+                .catch((error) => customAlert("Error", "Error updating profile: " + error.message));
+        }
+
+        function setupAppListeners() {
+            document.getElementById('addItemForm').addEventListener('submit', handleAddItem);
+            document.getElementById('searchInput').addEventListener('input', displayFilteredItems);
+            document.getElementById('categoryFilter').addEventListener('change', displayFilteredItems);
+            document.getElementById('universityFilter').addEventListener('change', displayFilteredItems);
+
+            document.getElementById('new-close-btn').addEventListener('click', () => {
+                document.getElementById('item-details-modal').style.display = 'none';
+            });
+            document.getElementById('close-modal').addEventListener('click', () => { document.getElementById('edit-modal').style.display = 'none'; });
+            document.getElementById('close-review-modal').addEventListener('click', () => { document.getElementById('review-modal').style.display = 'none'; });
+            document.getElementById('close-chat-modal').addEventListener('click', closeChat);
+            document.getElementById('editItemForm').addEventListener('submit', handleEditItem);
+            document.getElementById('reviewForm').addEventListener('submit', handleSubmitReview);
+            document.getElementById('chat-form').addEventListener('submit', handleSendMessage);
+            document.getElementById('modal-rental-form').addEventListener('submit', handleModalRental);
+            document.getElementById('addDateBtn').addEventListener('click', handleAddDate);
+            document.getElementById('unavailable-dates-list').addEventListener('click', handleRemoveDate);
+            document.querySelector('.carousel-control.prev').addEventListener('click', () => { if (currentImageIndex > 0) showImage(currentImageIndex - 1); });
+            document.querySelector('.carousel-control.next').addEventListener('click', () => { if (currentImageIndex < itemImages.length - 1) showImage(currentImageIndex + 1); });
+            document.querySelector('.star-rating-input').addEventListener('click', handleStarClick);
+            
+            // --- Legal Modal Listeners ---
+            document.getElementById('openPrivacyBtn').addEventListener('click', () => {
+                document.getElementById('privacy-modal').style.display = 'flex';
+            });
+            document.getElementById('close-privacy-modal').addEventListener('click', () => {
+                document.getElementById('privacy-modal').style.display = 'none';
+            });
+            
+            document.getElementById('openTermsBtn').addEventListener('click', () => {
+                document.getElementById('terms-modal').style.display = 'flex';
+            });
+            document.getElementById('close-terms-modal').addEventListener('click', () => {
+                document.getElementById('terms-modal').style.display = 'none';
+            });
+
+            // --- Sign-up Terms Links (Overlay) ---
+            document.getElementById('link-terms-overlay').addEventListener('click', () => {
+                document.getElementById('terms-modal').style.display = 'flex';
+            });
+            document.getElementById('link-privacy-overlay').addEventListener('click', () => {
+                document.getElementById('privacy-modal').style.display = 'flex';
+            });
+
+            // --- Support Modal Listeners (Fixed) ---
+            document.getElementById('openSupportBtn').addEventListener('click', () => {
+                document.getElementById('support-modal').style.display = 'flex';
+            });
+            if(document.getElementById('openSupportFooterBtn')) {
+                document.getElementById('openSupportFooterBtn').addEventListener('click', () => {
+                    document.getElementById('support-modal').style.display = 'flex';
+                });
+            }
+            document.getElementById('close-support-modal').addEventListener('click', () => {
+                document.getElementById('support-modal').style.display = 'none';
+            });
+
+            // --- Enable/Disable Signup Button (Overlay) ---
+            const termsCheckOverlay = document.getElementById('termsCheckOverlay');
+            const signUpBtnOverlay = document.getElementById('btn-signup-overlay');
+            if (termsCheckOverlay && signUpBtnOverlay) {
+                termsCheckOverlay.addEventListener('change', () => {
+                    signUpBtnOverlay.disabled = !termsCheckOverlay.checked;
+                });
+            }
+
+            // --- NEW: Header Auth Button Listeners & Overlay Logic ---
+            const authOverlay = document.getElementById('auth-overlay');
+            const loginWindow = document.getElementById('login-window');
+            const signupWindow = document.getElementById('signup-window');
+            
+            // Open Overlay Functions
+            function showLogin() {
+                authOverlay.classList.add('active');
+                loginWindow.style.display = 'block';
+                signupWindow.style.display = 'none';
+            }
+            function showSignup() {
+                authOverlay.classList.add('active');
+                loginWindow.style.display = 'none';
+                signupWindow.style.display = 'block';
+            }
+            
+            // Header Buttons
+            document.getElementById('header-login-btn').addEventListener('click', showLogin);
+            document.getElementById('header-signup-btn').addEventListener('click', showSignup);
+            
+            // Hero CTA
+            document.getElementById('hero-cta').addEventListener('click', showSignup);
+
+            // Switchers inside overlay
+            document.getElementById('switch-to-signup').addEventListener('click', showSignup);
+            document.getElementById('switch-to-login').addEventListener('click', showLogin);
+
+            // Close Overlay
+            document.querySelectorAll('.auth-window-close').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    authOverlay.classList.remove('active');
+                });
+            });
+            
+            // Close on click outside
+            authOverlay.addEventListener('click', (e) => {
+                if (e.target === authOverlay) {
+                    authOverlay.classList.remove('active');
+                }
+            });
+        }
+
+        function handleSignUp(e) {
+            e.preventDefault();
+            // Determine if using overlay or inline form based on event target ID
+            const isOverlay = e.target.id === 'signUpFormOverlay';
+            const suffix = isOverlay ? 'Overlay' : '';
+            
+            const email = document.getElementById('signUpEmail' + suffix).value;
+            const phone = document.getElementById('signUpPhone' + suffix).value;
+            const uni = document.getElementById('signUpUniversity' + suffix).value;
+            const password = document.getElementById('signUpPassword' + suffix).value;
+
+            if(!email || !password) return customAlert("Error", "Please fill in email and password.");
+            if(uni === "Select University") return customAlert("Error", "Please select your university.");
+
+            // --- Email Domain Check ---
+            if (!isStudentEmail(email)) {
+                return customAlert("Registration Restricted", "Please use your official college/university email address (e.g., ending in .edu, .ac.in). Generic emails like Gmail are not allowed.");
+            }
+
+            createUserWithEmailAndPassword(auth, email, password)
+                .then((userCredential) => {
+                    set(ref(database, `users/${userCredential.user.uid}`), { 
+                        email: email, 
+                        phone: phone, 
+                        name: "Member",
+                        university: uni 
+                    });
+                    customAlert("Success", "Account created! Logging you in...");
+                })
+                .catch((error) => customAlert("Error", `Error signing up: ${error.message}`));
+        }
+
+        function handleLogIn(e) {
+            e.preventDefault(); 
+            // Determine if using overlay or inline form
+            const isOverlay = e.target.id === 'logInFormOverlay';
+            const suffix = isOverlay ? 'Overlay' : '';
+
+            const email = document.getElementById('logInEmail' + suffix).value;
+            const password = document.getElementById('logInPassword' + suffix).value;
+            
+            if(!email || !password) return customAlert("Error", "Please fill in email and password.");
+            
+            // --- Email Domain Check ---
+            if (!isStudentEmail(email)) {
+                return customAlert("Access Restricted", "Please log in with your official college/university email address.");
+            }
+
+            signInWithEmailAndPassword(auth, email, password)
+                .then(() => { console.log("Logged in successfully"); })
+                .catch((error) => { customAlert("Error", `Login Failed: ${error.message}`); });
+        }
+
+        function handleAddDate() {
+            const date = document.getElementById('itemUnavailableDate').value;
+            if (date && !unavailableDates.includes(date)) {
+                unavailableDates.push(date); unavailableDates.sort(); renderDateTags(); document.getElementById('itemUnavailableDate').value = ''; 
+            }
+        }
+        function renderDateTags() {
+            const list = document.getElementById('unavailable-dates-list');
+            list.innerHTML = '';
+            unavailableDates.forEach((date, index) => {
+                const tag = document.createElement('div'); tag.className = 'date-tag';
+                tag.innerHTML = `${date} <span class="remove-date-btn" data-index="${index}">&times;</span>`;
+                list.appendChild(tag);
+            });
+        }
+        function handleRemoveDate(e) {
+            if (e.target.classList.contains('remove-date-btn')) {
+                unavailableDates.splice(e.target.getAttribute('data-index'), 1); renderDateTags(); 
+            }
+        }
+
+        async function handleAddItem(e) {
+            e.preventDefault();
+            if (!currentUser) return customAlert("Error", "You must be logged in.");
+            
+            if (!userProfile || !userProfile.university || userProfile.university === "Select University") {
+                return customAlert("Error", "Please update your profile with a valid University before listing items.");
+            }
+
+            const files = document.getElementById('itemPhotos').files;
+            if (files.length === 0 || files.length > 5) return customAlert("Error", "Please upload between 1 and 5 photos.");
+            const submitButton = e.target.querySelector('button'); submitButton.disabled = true; submitButton.textContent = 'Uploading...';
+            const photoURLs = [];
+            try {
+                for (const file of files) {
+                    const filePath = `item_images/${currentUser.uid}/${Date.now()}_${file.name}`;
+                    const fileRef = storageRef(storage, filePath);
+                    await uploadBytes(fileRef, file);
+                    photoURLs.push(await getDownloadURL(fileRef));
+                }
+                const itemData = {
+                    itemName: document.getElementById('itemName').value,
+                    category: document.getElementById('itemCategory').value,
+                    price: document.getElementById('itemPrice').value,
+                    description: document.getElementById('itemDescription').value,
+                    ownerId: currentUser.uid,
+                    university: userProfile.university,
+                    photoURLs: photoURLs,
+                    unavailableDates: unavailableDates,
+                    avgRating: 0, reviewCount: 0 
+                };
+                await push(itemsInDB, itemData);
+                e.target.reset(); unavailableDates = []; renderDateTags(); 
+                customAlert("Success", "Item listed successfully!");
+                showView('dashboard');
+            } catch (error) { customAlert("Error", `Error listing item: ${error.message}`); } finally { submitButton.disabled = false; submitButton.textContent = 'Publish Item'; }
+        }
+
+        function listenForAllItems() {
+            onValue(itemsInDB, (snapshot) => {
+                allMarketplaceItems = snapshot.exists() ? snapshot.val() : {};
+                displayFilteredItems();
+            });
+        }
+
+        function displayFilteredItems() {
+            const container = document.getElementById('items-container');
+            container.innerHTML = '';
+            
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const category = document.getElementById('categoryFilter').value;
+            const uniFilter = document.getElementById('universityFilter').value;
+
+            const filteredItemIds = Object.keys(allMarketplaceItems).filter(itemId => {
+                const item = allMarketplaceItems[itemId];
+                const nameMatch = item.itemName.toLowerCase().includes(searchTerm);
+                const categoryMatch = (category === 'All' || item.category === category);
+                const itemUni = item.university || "Other";
+                const uniMatch = (uniFilter === 'All' || itemUni === uniFilter);
+                return nameMatch && categoryMatch && uniMatch;
+            });
+
+            if (filteredItemIds.length === 0) { container.innerHTML = '<p style="color:var(--text-sub)">No items found for this campus.</p>'; return; }
+            for (let itemId of filteredItemIds) { appendItemToMarketplace(allMarketplaceItems[itemId], itemId); }
+        }
+
+        function appendItemToMarketplace(item, itemId) {
+            const card = document.createElement('div'); card.className = 'item-card';
+            const mainImage = item.photoURLs?.[0] || 'https://via.placeholder.com/300';
+            const uniBadge = item.university ? `<span style="font-size:0.75rem; color:var(--blue); display:block; margin-bottom:4px;">📍 ${item.university}</span>` : '';
+
+            card.innerHTML = `<img src="${mainImage}" alt="${item.itemName}"><div class="item-card-content"><h3>${item.itemName}</h3>${uniBadge}${createRatingDisplay(item.avgRating, false)}<p class="price">₹${item.price} / day</p></div>`;
+            if (currentUser && currentUser.uid !== item.ownerId) {
+                const rentButton = document.createElement('button'); rentButton.textContent = 'View'; rentButton.className = 'rent-btn';
+                rentButton.onclick = () => { openItemDetailsModal(item, itemId); };
+                card.querySelector('.item-card-content').appendChild(rentButton);
+            }
+            card.addEventListener('click', (e) => { if (!e.target.classList.contains('rent-btn')) { openItemDetailsModal(item, itemId); } });
+            document.getElementById('items-container').appendChild(card);
+        }
+
+        function openItemDetailsModal(item, itemId) {
+            currentItemId = itemId; itemImages = item.photoURLs || ['https://via.placeholder.com/600x450']; currentImageIndex = 0;
+            document.getElementById('details-item-name').textContent = item.itemName;
+            document.getElementById('details-item-price').textContent = `₹${item.price} / day`;
+            document.getElementById('details-item-description').textContent = item.description;
+            document.getElementById('details-item-rating').innerHTML = createRatingDisplay(item.avgRating, true);
+            loadReviews(itemId); buildCarousel();
+            const form = document.getElementById('modal-rental-form');
+            if (currentUser && currentUser.uid !== item.ownerId) { form.style.display = 'block'; } else { form.style.display = 'none'; }
+            document.getElementById('item-details-modal').style.display = 'flex';
+        }
+
+        function createRatingDisplay(avgRating, isLarge) {
+            const rating = parseFloat(avgRating); const className = isLarge ? 'rating-display-large' : 'rating-display';
+            if (!rating || rating === 0) { return `<div class="${className}"><span class="no-rating">No reviews</span></div>`; }
+            const filledStars = Math.round(rating); let starsHtml = '';
+            for (let i = 1; i <= 5; i++) { starsHtml += `<span class="star-icon">${i <= filledStars ? '★' : '☆'}</span>`; }
+            return `<div class="${className}">${starsHtml} ${rating.toFixed(1)}</div>`;
+        }
+
+        function loadReviews(itemId) {
+            const list = document.getElementById('details-review-list');
+            const itemReviewsRef = query(ref(database, `reviews/${itemId}`));
+            onValue(itemReviewsRef, (snapshot) => {
+                if (snapshot.exists()) {
+                    list.innerHTML = '';
+                    snapshot.forEach(childSnapshot => {
+                        const review = childSnapshot.val();
+                        const reviewCard = document.createElement('div'); reviewCard.className = 'review-card';
+                        reviewCard.innerHTML = `${createRatingDisplay(review.rating, false)}<p>${review.text}</p><p class="review-author">- ${review.renterEmail}</p>`;
+                        list.appendChild(reviewCard);
+                    });
+                } else { list.innerHTML = '<p style="color:var(--text-sub)">No reviews yet.</p>'; }
+            });
+        }
+
+        function buildCarousel() {
+            const slide = document.querySelector('.carousel-slide');
+            const dots = document.querySelector('.carousel-dots');
+            if(dots) dots.innerHTML = ''; 
+            slide.innerHTML = ''; 
+            itemImages.forEach((url, index) => {
+                const img = document.createElement('img'); img.src = url; img.className = 'carousel-image'; slide.appendChild(img);
+            });
+            showImage(0); 
+        }
+
+        function showImage(index) {
+            currentImageIndex = index;
+            document.querySelector('.carousel-slide').style.transform = `translateX(-${index * 100}%)`;
+        }
+
+        function handleModalRental(e) {
+            e.preventDefault();
+            if (!currentItemId) return customAlert("Error", "No item selected.");
+            const startDate = document.getElementById('modal-startDate').value;
+            const endDate = document.getElementById('modal-endDate').value;
+            createRentalRequest(currentItemId, allMarketplaceItems[currentItemId].ownerId, startDate, endDate);
+        }
+
+        async function createRentalRequest(itemId, ownerId, startDate, endDate) {
+            if (!currentUser) return customAlert("Error", "You must be logged in.");
+            if (new Date(startDate) > new Date(endDate)) return customAlert("Error", "End date must be after start date.");
+            
+            // --- NEW: CHECK IF ALREADY REQUESTED (Client-side filtering to avoid Index Error) ---
+            const snapshot = await get(rentalsInDB); // Fetch all rentals
+            let alreadyRequested = false;
+            
+            if (snapshot.exists()) {
+                snapshot.forEach(child => {
+                    const r = child.val();
+                    // Check if current user is renter AND same item AND status is not declined/cancelled
+                    if (r.renterId === currentUser.uid && r.itemId === itemId && r.status !== 'declined' && r.status !== 'cancelled') {
+                        alreadyRequested = true;
+                    }
+                });
+            }
+
+            if (alreadyRequested) {
+                return customAlert("Request Limit", "You have already sent a request for this item. Please wait for the lender's response.");
+            }
+            // ----------------------------------------
+
+            const itemSnapshot = await get(ref(database, `items/${itemId}`));
+            if (!itemSnapshot.exists()) return customAlert("Error", "Item not found.");
+            const item = itemSnapshot.val(); const unavailable = item.unavailableDates || [];
+            let currentDate = new Date(startDate); const lastDate = new Date(endDate);
+            while(currentDate <= lastDate) {
+                const dateString = currentDate.toISOString().split('T')[0];
+                if (unavailable.includes(dateString)) { return customAlert("Error", `Sorry, unavailable on ${dateString}.`); }
+                currentDate.setDate(currentDate.getDate() + 1);
+            }
+            const rentalData = { itemId: itemId, lenderId: ownerId, renterId: currentUser.uid, status: "requested", startDate: startDate, endDate: endDate, reviewLeft: false };
+            push(rentalsInDB, rentalData).then(() => {
+                customAlert("Success", "Rental request sent!"); document.getElementById('item-details-modal').style.display = 'none'; document.getElementById('modal-rental-form').reset(); currentItemId = null;
+            }).catch((error) => customAlert("Error", `Error: ${error.message}`));
+        }
+        
+        // --- CONFIRMATION HANDLERS (Generalized) ---
+        function confirmDeleteItem(itemId) {
+            confirmationTargetId = itemId;
+            confirmationType = 'DELETE_ITEM';
+            document.querySelector('#confirmation-modal .msg-text').textContent = "This item will be permanently deleted.";
+            confirmModal.style.display = 'flex';
+        }
+
+        // Renamed to be specific, but uses generic handler
+        function confirmCancelRental(rentalId) {
+            confirmationTargetId = rentalId;
+            confirmationType = 'CANCEL_RENTAL';
+            document.querySelector('#confirmation-modal .msg-text').textContent = "Are you sure you want to cancel this request?";
+            confirmModal.style.display = 'flex';
+        }
+
+        function handleConfirmationAction() {
+            if (!confirmationTargetId) return;
+
+            confirmModal.style.display = 'none'; // Close immediately
+
+            if (confirmationType === 'DELETE_ITEM') {
+                const itemRef = ref(database, `items/${confirmationTargetId}`);
+                remove(itemRef)
+                    .then(() => {
+                        customAlert("Success", "Item deleted successfully.");
+                        confirmationTargetId = null;
+                    })
+                    .catch((error) => customAlert("Error", "Error deleting item: " + error.message));
+            } else if (confirmationType === 'CANCEL_RENTAL') {
+                update(ref(database, `rentals/${confirmationTargetId}`), { status: 'cancelled' })
+                    .then(() => {
+                        customAlert("Success", "Request cancelled successfully.");
+                        confirmationTargetId = null;
+                    })
+                    .catch(e => customAlert("Error", e.message));
+            }
+        }
+
+        async function updateDashboard() {
+            if (!currentUser) return;
+            const userId = currentUser.uid;
+            
+            // 1. Lending (Client-side filtering)
+            onValue(itemsInDB, (snapshot) => {
+                const list = document.getElementById('my-items-list');
+                list.innerHTML = '<p style="padding:1rem">No items listed.</p>';
+                if (snapshot.exists()) {
+                    list.innerHTML = '';
+                    snapshot.forEach(childSnapshot => {
+                        const item = childSnapshot.val();
+                        const itemId = childSnapshot.key;
+                        
+                        if (item.ownerId === userId) { // Manual Filter
+                            const div = document.createElement('div'); div.className = 'dashboard-item';
+                            div.innerHTML = `<div class="dashboard-item-header"><span><b>${item.itemName}</b></span><div class="item-actions"><button class="edit-btn">Edit</button><button class="delete-btn">Delete</button></div></div>`;
+                            div.querySelector('.edit-btn').onclick = () => openEditModal(itemId, item);
+                            div.querySelector('.delete-btn').onclick = () => confirmDeleteItem(itemId);
+                            list.appendChild(div);
+                        }
+                    });
+                }
+            });
+
+            // 2. Incoming Requests (Lender View - Client-side filtering)
+            onValue(rentalsInDB, (snapshot) => {
+                const list = document.getElementById('incoming-requests-list');
+                list.innerHTML = '<p style="padding:1rem">No new requests.</p>';
+                if(snapshot.exists()) {
+                     list.innerHTML = '';
+                     snapshot.forEach(childSnapshot => {
+                         const rental = childSnapshot.val();
+                         const rentalId = childSnapshot.key;
+                         
+                         if (rental.lenderId === userId && rental.status !== 'declined') { // Manual Filter
+                             // --- Calculate Days ---
+                             const start = new Date(rental.startDate);
+                             const end = new Date(rental.endDate);
+                             const diffTime = Math.abs(end - start);
+                             const durationDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24)) + 1; 
+                             // ----------------------
+
+                             get(ref(database, `items/${rental.itemId}`)).then(snap => {
+                                 if(snap.exists()) {
+                                     const item = snap.val();
+                                     const div = document.createElement('div'); div.className = 'dashboard-item';
+                                     
+                                     if(rental.status === 'requested') {
+                                         // Added Duration display for Lender
+                                         div.innerHTML = `<div class="dashboard-item-header"><span>Request: <b>${item.itemName}</b><br><small style="color:var(--text-sub)">User wants for ${durationDays} days (${rental.startDate} to ${rental.endDate})</small></span><div class="item-actions"><button class="accept-btn" onclick="handleRequest('${rentalId}','payment_pending')">Accept</button><button class="decline-btn" onclick="handleRequest('${rentalId}','declined')">Decline</button></div></div>`;
+                                     } else if(rental.status === 'payment_pending') {
+                                         // --- NEW REVOKE BUTTON HERE ---
+                                         div.innerHTML = `<div class="dashboard-item-header"><span><b>${item.itemName}</b> - Waiting Payment</span><div class="item-actions"><button class="decline-btn" onclick="handleRequest('${rentalId}','declined')">Revoke</button></div></div>`;
+                                     } else if(rental.status === 'accepted') {
+                                         div.innerHTML = `<div class="dashboard-item-header"><span><b>${item.itemName}</b> (PAID)</span><div class="item-actions"><button class="chat-btn" onclick="openChatModal('${rentalId}','${item.itemName}')">Chat</button></div></div>`;
+                                     }
+                                     list.appendChild(div);
+                                 }
+                             });
+                         }
+                     });
+                }
+            });
+
+            // 3. My Rentals (Renter View - Client-side filtering)
+            // Note: Using onValue on the same path multiple times is fine.
+            onValue(rentalsInDB, (snapshot) => {
+                const list = document.getElementById('my-rentals-list');
+                list.innerHTML = '<p style="padding:1rem">No active rentals.</p>';
+                if(snapshot.exists()) {
+                    list.innerHTML = '';
+                    snapshot.forEach(childSnapshot => {
+                        const rental = childSnapshot.val();
+                        const rentalId = childSnapshot.key;
+                        
+                        if (rental.renterId === userId) { // Manual Filter
+                            get(ref(database, `items/${rental.itemId}`)).then(snap => {
+                                if(snap.exists()) {
+                                    const item = snap.val();
+                                    const div = document.createElement('div'); div.className = 'dashboard-item';
+                                    
+                                    // --- Calculate Cost Breakdown ---
+                                    const start = new Date(rental.startDate);
+                                    const end = new Date(rental.endDate);
+                                    const diffTime = Math.abs(end - start);
+                                    const days = Math.ceil(diffTime / (1000 * 60 * 60 * 24)) + 1;
+                                    const totalCost = days * parseInt(item.price);
+                                    // --------------------------------
+
+                                    let html = `<div class="dashboard-item-header"><span><b>${item.itemName}</b> (${rental.status})</span><div class="item-actions">`;
+                                    
+                                    if(rental.status === 'payment_pending') {
+                                        // Show Pay Now button
+                                        html += `<button class="pay-btn">Pay Now</button>`;
+                                        // --- NEW: Cancel button ---
+                                        html += `<button class="cancel-btn" style="margin-left:5px;">Cancel</button>`;
+                                    } else if(rental.status === 'accepted') {
+                                        html += `<button class="chat-btn" onclick="openChatModal('${rentalId}','${item.itemName}')">Chat</button>`;
+                                    }
+                                    html += `</div></div>`;
+                                    
+                                    // Add Payment Message if Pending
+                                    if(rental.status === 'payment_pending') {
+                                        html += `<p class="payment-info">You want to rent this for <b>${days} days</b>.<br>Total: ${days} days * ₹${item.price}/day = <b>₹${totalCost}</b></p>`;
+                                    }
+
+                                    div.innerHTML = html;
+                                    if(rental.status === 'payment_pending') {
+                                        div.querySelector('.pay-btn').onclick = () => initiatePayment(rentalId, rental.itemId);
+                                        // --- Bind Cancel Event ---
+                                        div.querySelector('.cancel-btn').onclick = () => confirmCancelRental(rentalId);
+                                    }
+                                    list.appendChild(div);
+                                }
+                            });
+                        }
+                    });
+                }
+            });
+        }
+
+        window.handleRequest = async (rentalId, status) => {
+            // --- NEW: CHECK IF LENDER ALREADY ACCEPTED ANOTHER REQUEST (Client-side filtering) ---
+            if (status === 'payment_pending') {
+                const rentalRef = ref(database, `rentals/${rentalId}`);
+                const rentalSnap = await get(rentalRef);
+                
+                if (rentalSnap.exists()) {
+                    const currentRental = rentalSnap.val();
+                    const itemId = currentRental.itemId;
+                    
+                    // Fetch all rentals to check manually
+                    const allSnap = await get(rentalsInDB);
+                    let alreadyEngaged = false;
+                    
+                    if (allSnap.exists()) {
+                        allSnap.forEach(child => {
+                            const r = child.val();
+                            if (r.itemId === itemId) { // Manual Filter
+                                // If any request is pending payment or accepted, block new acceptance
+                                if (r.status === 'payment_pending' || r.status === 'accepted') {
+                                    alreadyEngaged = true;
+                                }
+                            }
+                        });
+                    }
+                    
+                    if (alreadyEngaged) {
+                        return customAlert("Action Blocked", "You have already accepted a request for this item. You cannot accept multiple requests for the same item concurrently.");
+                    }
+                }
+            }
+            // -------------------------------------------------------------
+
+            update(ref(database, `rentals/${rentalId}`), { status: status }).then(() => customAlert("Success", "Updated!"));
+        };
+
+        window.openChatModal = openChatModal;
+        window.initiatePayment = initiatePayment;
+        window.cancelRental = confirmCancelRental; // Assign for completeness
+
+        async function initiatePayment(rentalId, itemId) {
+    if (!currentUser) {
+        customAlert("Error", "You must be logged in.");
+        return;
+    }
+
+    try {
+        // 1) Rental + Item data get karo
+        const rentalSnap = await get(ref(database, `rentals/${rentalId}`));
+        const itemSnap   = await get(ref(database, `items/${itemId}`));
+
+        if (!rentalSnap.exists() || !itemSnap.exists()) {
+            customAlert("Error", "Rental or item not found.");
+            return;
+        }
+
+        const rental = rentalSnap.val();
+        const item   = itemSnap.val();
+
+        const pricePerDay = Number(item.price);
+        const start = new Date(rental.startDate);
+        const end   = new Date(rental.endDate);
+
+        // Din calculate
+        const diffMs = end - start;
+        const days = Math.floor(diffMs / (1000 * 60 * 60 * 24)) + 1;
+
+        const amountRupees = pricePerDay * days;
+        console.log("Amount (₹):", amountRupees);
+
+        // 2) Backend ko amount bhejo
+        const orderRes = await fetch(
+            "https://us-central1-rent-it-camp.cloudfunctions.net/createOrder",
+            {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    rentalId,
+                    itemId,
+                    amount: amountRupees
+                })
+            }
+        );
+
+        if (!orderRes.ok) {
+            const errBody = await orderRes.json().catch(() => ({}));
+            throw new Error("Order create failed: " + orderRes.status + " - " + (errBody.error || ""));
+        }
+
+        const order = await orderRes.json();
+        console.log("ORDER FROM SERVER:", order);
+
+        // 3) Razorpay popup
+        const options = {
+            key: order.key,
+            amount: order.amount,
+            currency: "INR",
+            name: "Rent It Campus",
+            description: "Rental Payment",
+            order_id: order.orderId,
+
+            handler: async function (response) {
+                try {
+                    const verifyRes = await fetch(
+                        "https://us-central1-rent-it-camp.cloudfunctions.net/verifyPayment",
+                        {
+                            method: "POST",
+                            headers: { "Content-Type": "application/json" },
+                            body: JSON.stringify({
+                                razorpay_order_id: response.razorpay_order_id,
+                                razorpay_payment_id: response.razorpay_payment_id,
+                                razorpay_signature: response.razorpay_signature
+                            })
+                        }
+                    );
+
+                    const verify = await verifyRes.json();
+
+                    if (verify.success) {
+                        customAlert("Success", "Payment successful!");
+                    } else {
+                        customAlert("Error", "Payment verification failed.");
+                    }
+                } catch (err) {
+                    customAlert("Error", "Verification error: " + err.message);
+                }
+            },
+
+            prefill: { email: currentUser.email },
+            theme: { color: "#0071e3" }
+        };
+
+        const rzp1 = new Razorpay(options);
+        rzp1.on("payment.failed", (resp) => {
+            customAlert("Error", resp.error.description);
+        });
+
+        rzp1.open();
+    } catch (err) {
+        customAlert("Error", "Order error: " + err.message);
+    }
+}
+        
+        function openEditModal(itemId, item) {
+            document.getElementById('editItemId').value = itemId;
+            document.getElementById('editItemName').value = item.itemName;
+            document.getElementById('editItemPrice').value = item.price;
+            document.getElementById('editItemDescription').value = item.description;
+            document.getElementById('edit-modal').style.display = 'flex';
+        }
+        function handleEditItem(e) {
+            e.preventDefault();
+            const itemId = document.getElementById('editItemId').value;
+            update(ref(database, `items/${itemId}`), {
+                itemName: document.getElementById('editItemName').value,
+                price: document.getElementById('editItemPrice').value,
+                description: document.getElementById('editItemDescription').value
+            }).then(() => { document.getElementById('edit-modal').style.display = 'none'; customAlert("Success", "Saved!"); });
+        }
+        
+        // --- NEW DELETE LOGIC (UPDATED) ---
+        // This function is kept for backwards compatibility with inline onclicks if any,
+        // but now routes to confirmDeleteItem
+        function deleteItem(itemId) {
+            confirmDeleteItem(itemId);
+        }
+
+        // (The new executeDelete logic is now inside handleConfirmationAction)
+
+        function handleStarClick(e) {
+            if (e.target.classList.contains('star')) {
+                currentRating = e.target.getAttribute('data-value');
+                document.querySelectorAll('.star-rating-input .star').forEach(s => {
+                    s.classList.toggle('filled', s.getAttribute('data-value') <= currentRating);
+                });
+            }
+        }
+        async function handleSubmitReview(e) {
+            e.preventDefault();
+            if(!currentRating) return customAlert("Error", "Rate first.");
+             const rentalId = document.getElementById('reviewRentalId').value; const itemId = document.getElementById('reviewItemId').value; const reviewText = document.getElementById('reviewText').value;
+            const reviewData = { rating: currentRating, text: reviewText, renterId: currentUser.uid, renterEmail: currentUser.email, itemId: itemId };
+            try { await push(ref(database, `reviews/${itemId}`), reviewData); await update(ref(database, `rentals/${rentalId}`), { reviewLeft: true }); customAlert("Success", "Submitted!"); document.getElementById('review-modal').style.display = 'none'; } catch (error) { customAlert("Error", `Error: ${error.message}`); }
+        }
+        async function updateItemAverageRating(itemId) {
+            const itemReviewsRef = ref(database, `reviews/${itemId}`); const snapshot = await get(itemReviewsRef);
+            if (snapshot.exists()) {
+                const reviews = snapshot.val(); const reviewIds = Object.keys(reviews); const reviewCount = reviewIds.length;
+                let totalRating = 0; reviewIds.forEach(id => { totalRating += parseInt(reviews[id].rating); });
+                const avgRating = totalRating / reviewCount;
+                await update(ref(database, `items/${itemId}`), { avgRating: avgRating, reviewCount: reviewCount });
+            }
+        }
+        function openChatModal(rentalId, itemName) {
+            document.getElementById('chat-modal').style.display = 'flex';
+            document.getElementById('chat-header').textContent = itemName;
+            currentChatId = rentalId;
+            const chatRef = ref(database, `chats/${currentChatId}`);
+            if (currentChatListener) { off(currentChatListener.ref, 'value', currentChatListener.callback); }
+            const onMessage = (snapshot) => {
+                const div = document.getElementById('chat-messages');
+                div.innerHTML = '';
+                if(snapshot.exists()) {
+                    const msgs = snapshot.val();
+                    Object.keys(msgs).forEach(k => {
+                        const m = msgs[k];
+                        const d = document.createElement('div'); d.className = 'chat-message ' + (m.senderId === currentUser.uid ? 'sent' : 'received');
+                        d.textContent = m.text; div.appendChild(d);
+                    });
+                }
+                div.scrollTop = div.scrollHeight;
+            };
+            currentChatListener = { ref: chatRef, callback: onMessage }; onValue(chatRef, onMessage);
+        }
+        function closeChat() { 
+            if(currentChatListener) off(currentChatListener.ref, 'value', currentChatListener.callback); 
+            document.getElementById('chat-modal').style.display = 'none'; currentChatId = null; 
+        }
+        function handleSendMessage(e) {
+            e.preventDefault();
+            const txt = document.getElementById('chat-message-input').value;
+            if(!txt.trim()) return;
+            const blockedKeywords = [/(\d{7,})/g, /gpay/i, /paytm/i, /phonepe/i, /upi/i, /bank transfer/i, /@/g];
+            const originalText = txt.toLowerCase();
+            for (const regex of blockedKeywords) { if (originalText.match(regex)) { customAlert("Security Warning", "Do not share contact/payment info."); return; } }
+            push(ref(database, `chats/${currentChatId}`), { senderId: currentUser.uid, text: txt, timestamp: Date.now() });
+            document.getElementById('chat-message-input').value = '';
+        }
+    </script>
+</body>
+</html>

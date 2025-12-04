@@ -1,0 +1,9 @@
+{
+  "dependencies": {
+    "@capacitor/android": "^7.4.4",
+    "@capacitor/cli": "^7.4.4",
+    "@capacitor/core": "^7.4.4",
+    "cors": "^2.8.5",
+    "razorpay": "^2.9.6"
+  }
+}

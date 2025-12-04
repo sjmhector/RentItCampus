@@ -1,0 +1,46 @@
+ns");
+const Razorpay = require("razorpay");
+const crypto = require("crypto");
+
+// 1. Safe Initial// This prevents the "Healthcheck Failed" crash if keys aren't ready immediately
+const rzpConfig = functions.config().razorpay || {};
+const razorpay = new Razorpay({
+  key_id: rzpConfig.key_id || "PENDING_KEY",
+  key_secret: rzpConfig.key_secret || "PENDING_SECRET",
+});
+
+// 2. Function to Create an Order
+exports.createOrder = functions.https.onCall(async (data, context) => {
+  if (!context.auth) {
+    throw new functions.https.HttpsError("unauthenticated", "User must be logged in.");
+  }
+
+  // Ensure keys are actually present when the function is CALLED
+  if (razorpay.key_id === "PENDING_KEY") {
+      throw new functions.https.HttpsError("internal", "Razorpay keys not configured.");
+  }
+
+  const amountInPaise = 500 * 100; // 500 INR
+
+  const options = {
+    amount: amountInPaise,
+    currency: "INR",
+    receipt: `receipt_${data.rentalId || 'general'}`,
+    payment_capture: 1,
+  };
+
+  try {
+    const order = await razorpay.orders.create(options);
+    return {
+      order_id: order.id,
+      amount: order.amount,
+      key_id: razorpay.key_id,
+    };
+  } catch (error) {
+    console.error("Razorpay Error:", error);
+    throw new functions.https.HttpsError("internal", "Unable to create order.");
+  }
+});
+
+// 3. Function to Verify Payment
+exports.verifyPayment = functions.https.onC
